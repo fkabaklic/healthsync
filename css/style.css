@@ -1,0 +1,645 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    font-family: "Poppins",  sans-serif;
+}
+
+:root {
+    --darkblue: #141720;
+    --lightblue: #53627d;
+    --lightgray: #8d8d8d;
+    --offwhite: #f9f7f2;
+    --offgray: #e0e0e0;
+}
+
+body {
+    background-color: var(--offwhite);
+}
+
+h1, h3{
+    font-weight: 500;
+}
+
+a {
+    text-decoration: none;
+    color: var(--darkblue);
+    cursor: pointer;
+}
+
+p {
+    font-size: 24px;
+}
+
+.header-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 20px 50px;
+    background-color: white;
+}
+
+header a {
+    text-decoration: none;
+    color: var(--darkblue);
+    font-weight: bold;
+    font-size: 32px;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+nav li {
+    display: flex;
+    color: var(--lightgray);
+}
+
+nav li:hover {
+    color: var(--darkblue);
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.main-content-wrapper {
+    display: grid;
+    justify-content: center;
+    background-color: var(--offwhite);
+    max-width: 100vw;
+    min-height: 100vh;
+}
+
+/* Button */
+
+.dark {
+    display: flex;
+    align-items: center;
+    background-color: var(--darkblue);
+    border-radius: 100px;
+    font-size: 16px;
+    padding: .5rem 1.5rem ;
+    text-align: center;
+    font-weight: 300;
+    border: none;
+}
+
+.outline {
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+    border: 2px solid var(--lightblue);
+    font-size: 16px;
+    padding: .5rem 1rem ;
+    text-align: center;
+    font-weight: 300;
+    background-color: white;
+}
+
+.dark a { 
+    font-weight: 200;
+    color: var(--offwhite);
+    text-decoration: none;
+}
+
+.dark:hover {
+    background-color: var(--lightblue);
+    transition: 0.8s
+}
+
+/* Font Size */
+
+.xlg {
+    line-height: 5rem;
+    font-size: 5rem;
+    font-weight: 500;
+}
+.lg {
+    line-height: 3rem;
+    font-size: 3rem;
+    font-weight: 500;
+}
+
+.lg-gray {
+    line-height: 3rem;
+    font-size: 3rem;
+    font-weight: 500;
+    color: #25806f;
+}
+
+.sm-gray {
+    font-size: 1.5rem;
+    color: var(--lightgray);
+}
+
+.xsm {
+    margin-top: 5px;
+    font-size: 1rem;
+    font-weight: 200;
+}
+
+.med {
+    margin-top: 10px;
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1.5rem;
+}
+
+.sm-white {
+    font-size: 1.5rem;
+    color: var(--offwhite);
+    font-weight: 200;
+    margin-bottom: 10px;
+}
+
+/* Hero */
+
+.hero {
+    display: grid;
+    align-items: center;
+    padding: 0 2rem;
+    margin: 0;
+    background: url(../img/pexels-nutrisense-inc-683752192-17947736.jpg) no-repeat center center/cover ;
+    min-height: 800px;
+}
+
+.hero-text {
+    color: var(--offwhite);
+    display: grid;
+    justify-items: start;
+    padding-left: 80px;
+    max-width: 600px;
+    gap: 1rem;
+}
+
+
+/* Learn More */
+
+.grid-col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    margin: 10rem;
+    gap: 5rem;
+}
+
+.grid-start {
+    display: grid; 
+    gap: 1.5rem;
+    justify-items: start;
+}
+
+.main-img {
+    height: 600px;
+    min-width: 450px;
+    border-radius: 20px;
+    background: url(/img/top-view-assortment-healthy-bowl-cereals-with-empty-screen-smartphone.jpg) no-repeat center center/cover;
+}
+
+/* Join HealthSync */
+
+.flex-col-center-start {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    background-color: var(--darkblue);
+    padding: 0 5rem;
+    margin: 0;
+    background: url(../img/pexels-mart-production-8165404.jpg) no-repeat center center/cover ;
+    min-height: 800px;
+    margin: 0 10rem 3rem;
+    border-radius: 10px;
+}
+
+.grid_text {
+    display: grid;
+    color: var(--offwhite);
+    justify-items: start;
+    padding: 20px;
+    max-width: 710px;
+    gap: 2rem;
+}
+
+.flex-col-center-start li {
+    margin-left: 1.2rem;
+}
+
+
+/* Meet HealthSync */
+
+.flex-col-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.grid-center {
+    display: grid;
+    justify-items: center;
+    padding: 20px;
+    margin: 0 10rem;
+    gap: 2rem;
+    text-align: center;
+}
+
+.grid-center span {
+    color: var(--lightgray);
+    font-size: 1.5rem;
+}
+
+.meet-img {
+    height: 600px;
+    min-width: 850px;
+    border-radius: 20px;
+    background: url(/img/phone_mockup.png) no-repeat center center/cover;
+}
+
+/* FAQ */
+
+.flex-col {
+    display: flex;
+    flex-direction: column;
+}
+
+
+.grid-l {
+    display: grid;
+    justify-content: center;
+    justify-items: left;
+    padding: 20px;
+    margin: 2rem 10rem;
+    gap: 2.5rem;
+}
+
+.grid-l span {
+    font-size: 1.5rem;
+    color:var(--lightgray);
+    margin-bottom: -35px;
+}
+
+.faq-cont {
+    background-color: var(--darkblue);
+    padding: 2rem;
+    border-radius: 10px;
+    color:var(--offwhite);
+    max-width: 1024px;
+    cursor: pointer;
+}
+
+#faq-text {
+    font-weight: 100;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.faq_answer {
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+    gap: 10px;
+}
+
+.hidden {
+    display: none;
+}
+
+#arrow {
+    margin-left: 20px;
+    background-color: var(--darkblue);
+    border: none;
+    color: var(--offgray);
+    font-size: 1.5rem;
+}
+
+
+/* Plans Page */
+
+.grid-col-mt {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px;
+    margin-top: 4rem;
+}
+
+.grid-col-at-mb {
+    display: grid;
+    grid-template-columns: repeat(1, 10px 1fr);
+    align-items: top;
+    gap: 20px;
+    margin-bottom: 10px;
+}
+
+.grid-col-at-mb span {
+    font-size: 1rem;
+    color: var(--lightgray);
+    margin: -5px;
+}
+
+.prod_img {
+    height: 600px;
+    min-width: 600px;
+    border-radius: 10px;
+    background: url(/img/pexels-nutrisense-inc-683752192-17947729.jpg) no-repeat center center/cover;
+}
+
+.mw400 {
+    max-width: 400px;
+}
+
+.mw400 h1 {
+    font-size: 2.5rem;
+    margin-top: -10px;
+    margin-bottom: 10px;
+}
+
+.mw400 p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+/* Plan */
+
+.grid-col-pt {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    padding-top: 20px;
+    gap: 30px;
+}
+
+.grid-col-pt li {
+    margin-top: 1rem;
+    font-size: 14px;
+    list-style-type: none;
+}
+
+.grid-col-pt i {
+    margin-right: 10px;
+}
+
+.box {
+    border: 1px solid var(--lightgray);
+    padding: 25px 20px;
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+.box:hover {
+    border: 1px solid #0fa7ff;
+    padding: 25px 20px;
+    border-radius: 10px;
+    background-color: #e4f3ffd4;
+    transition: 0.4s;
+}
+
+.flex-row-sb{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    font-size: 1.3rem;
+}
+
+.grid-col-1 {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+}
+
+.divider {
+    background-color: #dbdbdb;
+    height: 1px;
+}
+
+/* Blog */
+
+.grid-col-4-mt {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0 10rem 5rem;
+}
+
+.card {
+    margin: 20px;
+    min-width: 300px;
+}
+
+.img-card {
+    margin-bottom: -7px;
+}
+
+.img-card img {
+    width: 100%;
+}
+
+.grid-col-p20 {
+    display: grid;
+    border: 1px solid var(--offgray);
+    border-radius: 0 0 10px 10px;
+    padding: 20px;
+    background-color: #ffffff;
+}
+
+.grid-col-m {
+    display: grid;
+    justify-items: left;
+    padding: 20px;
+    margin: 2rem 10rem;
+}
+
+.grid-col-m span {
+    font-size: 1.5rem;
+    color:var(--lightgray);
+}
+
+.cat-btn{
+    border: 1px solid var(--lightgray);
+    padding: 5px 10px;
+    border-radius: 5px; 
+    color: var(--darkblue);
+}
+
+.cat-btn-dark {
+    background-color: var(--offgray);
+    padding: 5px 10px;
+    border-radius: 3px; 
+    color: var(--darkblue);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.flex-cat {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* Article */
+
+.blog-hero {
+    display: grid;
+    margin: 0;
+}
+
+.blog-text {
+    display: flex;
+    flex-direction: column;
+    justify-items: center;
+    text-align: center;
+    margin: 5rem 20rem 3rem;
+    padding: 0 5rem;
+}
+
+.blog-hero img {
+    width: 100%;
+    height:500px;
+    object-fit: cover;
+}
+
+.blog-article {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 0 10rem;
+    min-width: 500px;
+    max-width: 1024px;
+    margin-bottom: 3rem;
+}
+
+/* Media Queries */
+
+@media (max-width: 850px) {
+
+    .hero_text {
+        text-align: center;
+        justify-items: center;
+    }
+
+    .grid-col {
+        grid-template-columns: repeat(1, 1fr);
+        align-items: center
+    }
+
+    .grid-start {
+        text-align: center;
+        justify-items: center;
+    }
+
+    .main_img {
+        min-width: 400px;
+    }
+
+    .flex-col-center-start  {
+        align-items: center;
+        margin: 5rem;
+    }
+
+    .meet_hsync_text{
+        margin: 0 4rem;
+    }
+
+    .grid-col-4-mt {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-col-mt {
+        justify-items: center;
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .mw400 {
+        min-width: 600px;
+    }
+}
+
+@media (max-width:560px) {
+
+    .hero {
+        justify-items: center;
+        padding: 0;
+    }
+
+    .hero-text {
+        text-align: center;
+        justify-items: center;
+        max-width: 380px;
+        padding-left: 0 ;
+    }
+    
+    .grid-col {
+        grid-template-columns: repeat(1, 1fr);
+        align-items: center
+    }
+
+    .grid-col-m {
+        margin: 0 20rem;
+    }
+    
+    .grid-col-4-mt {
+        grid-template-columns: repeat(1, 1fr);
+        min-width: 450px;
+        margin: 0 22rem;
+    }
+
+    .mw400 {
+        min-width: 400px;
+    }
+
+    .blog-article {
+        padding: 0 3rem;
+    }
+
+    .blog-article{
+        padding: 0 3rem;
+        margin: 0 10rem;
+        gap: 50px;
+    }
+    .xlg {
+        font-size: 3.5rem;
+        line-height: 3.5rem;
+    }
+
+    .flex-col {
+        padding: 0 20px;
+    }
+
+    .grid_text {
+        padding: 0 50px;
+    }
+
+    .grid-center {
+        padding: 0 50px;
+    }
+}   
+
+/* 
+
+Throughout the site, I utilized flexbox and CSS grid to create a dynamic layout. I tried to be as effective with my code, so I reused a certain values throughtout. 
+
+Below are some examples of my coding choices.
+
+In the header content, I used flex-direction row to nicely space out all my navigation links, making them easy to access.
+
+For the homepage layout, I designed a full-width hero section using flexbox, while I applied a grid layout for the main text to justify the items effectively.
+
+When working on the "Think About Nutrition" section, I implemented a grid-template-column to display two content blocks side by side, enhancing the visual flow.
+
+In the "Start Today" section, I used a flex-direction: column layout and centered the text vertically to create a balanced look.
+
+For the "Meet HealthSync" section, I used a grid to center the content in the middle.
+
+On the Plan page, I implemented a 2 grid-template-column to place the content side by side, and used flexbox with my box class to ensure the content was spaced evenly between.
+
+For the resourse page, I implemented a 3 grid-template-column, allowing me to space out all the article cards evenly.
+
+*/
