@@ -18,10 +18,13 @@
 
 body {
     background-color: var(--offwhite);
+    overflow-x: hidden;
+    line-height: 1.5;
 }
 
 h1, h3{
     font-weight: 500;
+    overflow-wrap: anywhere;
 }
 
 a {
@@ -31,7 +34,12 @@ a {
 }
 
 p {
-    font-size: 24px;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+}
+
+img {
+    display: block;
+    max-width: 100%;
 }
 
 .header-content {
@@ -72,11 +80,46 @@ nav li:hover {
     text-decoration: underline;
 }
 
-.main-content-wrapper {
-    display: grid;
+.menu-toggle {
+    display: none;
+    flex-direction: column;
     justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 8px;
     background-color: var(--offwhite);
-    max-width: 100vw;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    margin: 0 auto;
+    background-color: var(--darkblue);
+    border-radius: 999px;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.menu-toggle.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.main-content-wrapper {
+    display: block;
+    background-color: var(--offwhite);
+    width: 100%;
+    max-width: 100%;
     min-height: 100vh;
 }
 
@@ -85,6 +128,7 @@ nav li:hover {
 .dark {
     display: flex;
     align-items: center;
+    justify-content: center;
     background-color: var(--darkblue);
     border-radius: 100px;
     font-size: 16px;
@@ -92,6 +136,7 @@ nav li:hover {
     text-align: center;
     font-weight: 300;
     border: none;
+    transition: background-color 0.4s;
 }
 
 .outline {
@@ -106,6 +151,7 @@ nav li:hover {
     background-color: white;
 }
 
+a.dark,
 .dark a { 
     font-weight: 200;
     color: var(--offwhite);
@@ -114,31 +160,30 @@ nav li:hover {
 
 .dark:hover {
     background-color: var(--lightblue);
-    transition: 0.8s
 }
 
 /* Font Size */
 
 .xlg {
-    line-height: 5rem;
-    font-size: 5rem;
+    line-height: 1;
+    font-size: clamp(3rem, 8vw, 5rem);
     font-weight: 500;
 }
 .lg {
-    line-height: 3rem;
-    font-size: 3rem;
+    line-height: 1.1;
+    font-size: clamp(2rem, 5vw, 3rem);
     font-weight: 500;
 }
 
 .lg-gray {
-    line-height: 3rem;
-    font-size: 3rem;
+    line-height: 1.15;
+    font-size: clamp(1.8rem, 5vw, 3rem);
     font-weight: 500;
     color: #25806f;
 }
 
 .sm-gray {
-    font-size: 1.5rem;
+    font-size: clamp(1.05rem, 2.5vw, 1.5rem);
     color: var(--lightgray);
 }
 
@@ -156,7 +201,7 @@ nav li:hover {
 }
 
 .sm-white {
-    font-size: 1.5rem;
+    font-size: clamp(1.05rem, 2.5vw, 1.5rem);
     color: var(--offwhite);
     font-weight: 200;
     margin-bottom: 10px;
@@ -167,17 +212,19 @@ nav li:hover {
 .hero {
     display: grid;
     align-items: center;
-    padding: 0 2rem;
+    padding: 0 clamp(1rem, 4vw, 2rem);
     margin: 0;
-    background: url(../img/pexels-nutrisense-inc-683752192-17947736.jpg) no-repeat center center/cover ;
-    min-height: 800px;
+    background:
+        linear-gradient(rgba(20, 23, 32, 0.42), rgba(20, 23, 32, 0.42)),
+        url(../img/pexels-nutrisense-inc-683752192-17947736.jpg) no-repeat center center/cover;
+    min-height: clamp(620px, 85vh, 800px);
 }
 
 .hero-text {
     color: var(--offwhite);
     display: grid;
     justify-items: start;
-    padding-left: 80px;
+    padding-left: clamp(0rem, 8vw, 80px);
     max-width: 600px;
     gap: 1rem;
 }
@@ -187,10 +234,10 @@ nav li:hover {
 
 .grid-col {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
-    margin: 10rem;
-    gap: 5rem;
+    margin: clamp(4rem, 10vw, 10rem);
+    gap: clamp(2rem, 6vw, 5rem);
 }
 
 .grid-start {
@@ -200,8 +247,9 @@ nav li:hover {
 }
 
 .main-img {
-    height: 600px;
-    min-width: 450px;
+    height: clamp(360px, 55vw, 600px);
+    width: 100%;
+    min-width: 0;
     border-radius: 20px;
     background: url(/img/top-view-assortment-healthy-bowl-cereals-with-empty-screen-smartphone.jpg) no-repeat center center/cover;
 }
@@ -214,11 +262,10 @@ nav li:hover {
     justify-content: center;
     align-items: start;
     background-color: var(--darkblue);
-    padding: 0 5rem;
-    margin: 0;
+    padding: clamp(2rem, 6vw, 5rem);
     background: url(../img/pexels-mart-production-8165404.jpg) no-repeat center center/cover ;
-    min-height: 800px;
-    margin: 0 10rem 3rem;
+    min-height: clamp(560px, 75vh, 800px);
+    margin: 0 clamp(1rem, 10vw, 10rem) 3rem;
     border-radius: 10px;
 }
 
@@ -247,8 +294,8 @@ nav li:hover {
 .grid-center {
     display: grid;
     justify-items: center;
-    padding: 20px;
-    margin: 0 10rem;
+    padding: clamp(1rem, 3vw, 20px);
+    margin: 0 clamp(1rem, 10vw, 10rem);
     gap: 2rem;
     text-align: center;
 }
@@ -259,8 +306,9 @@ nav li:hover {
 }
 
 .meet-img {
-    height: 600px;
-    min-width: 850px;
+    height: clamp(360px, 55vw, 600px);
+    width: min(850px, 100%);
+    min-width: 0;
     border-radius: 20px;
     background: url(/img/phone_mockup.png) no-repeat center center/cover;
 }
@@ -277,8 +325,8 @@ nav li:hover {
     display: grid;
     justify-content: center;
     justify-items: left;
-    padding: 20px;
-    margin: 2rem 10rem;
+    padding: clamp(1rem, 3vw, 20px);
+    margin: 2rem clamp(1rem, 10vw, 10rem);
     gap: 2.5rem;
 }
 
@@ -293,34 +341,53 @@ nav li:hover {
     padding: 2rem;
     border-radius: 10px;
     color:var(--offwhite);
+    width: 100%;
     max-width: 1024px;
     cursor: pointer;
 }
 
-#faq-text {
+.faq-text {
     font-weight: 100;
     display: flex;
     flex-direction: row;
+    align-items: center;
     justify-content: space-between;
+    width: 100%;
+    border: none;
+    background-color: transparent;
+    color: var(--offwhite);
+    text-align: left;
+    cursor: pointer;
 }
 
-.faq_answer {
-    display: flex;
-    flex-direction: column;
+.faq-answer {
+    display: none;
     margin-top: 10px;
     gap: 10px;
+}
+
+.faq-cont.open .faq-answer {
+    display: flex;
+    flex-direction: column;
+}
+
+.faq-text .sm-white {
+    margin-bottom: 0;
 }
 
 .hidden {
     display: none;
 }
 
-#arrow {
+.faq-arrow {
     margin-left: 20px;
-    background-color: var(--darkblue);
-    border: none;
     color: var(--offgray);
     font-size: 1.5rem;
+    transition: transform 0.3s;
+}
+
+.faq-cont.open .faq-arrow {
+    transform: rotate(180deg);
 }
 
 
@@ -328,15 +395,15 @@ nav li:hover {
 
 .grid-col-mt {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 50px;
-    margin-top: 4rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 5vw, 50px);
+    margin: 4rem clamp(1rem, 8vw, 6rem) 3rem;
 }
 
 .grid-col-at-mb {
     display: grid;
     grid-template-columns: repeat(1, 10px 1fr);
-    align-items: top;
+    align-items: start;
     gap: 20px;
     margin-bottom: 10px;
 }
@@ -348,8 +415,9 @@ nav li:hover {
 }
 
 .prod_img {
-    height: 600px;
-    min-width: 600px;
+    height: clamp(360px, 55vw, 600px);
+    width: min(600px, 100%);
+    min-width: 0;
     border-radius: 10px;
     background: url(/img/pexels-nutrisense-inc-683752192-17947729.jpg) no-repeat center center/cover;
 }
@@ -397,8 +465,6 @@ nav li:hover {
 
 .box:hover {
     border: 1px solid #0fa7ff;
-    padding: 25px 20px;
-    border-radius: 10px;
     background-color: #e4f3ffd4;
     transition: 0.4s;
 }
@@ -424,13 +490,13 @@ nav li:hover {
 
 .grid-col-4-mt {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    margin: 0 10rem 5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 2rem;
+    margin: 0 clamp(1rem, 8vw, 10rem) 5rem;
 }
 
 .card {
-    margin: 20px;
-    min-width: 300px;
+    min-width: 0;
 }
 
 .img-card {
@@ -439,6 +505,8 @@ nav li:hover {
 
 .img-card img {
     width: 100%;
+    height: 220px;
+    object-fit: cover;
 }
 
 .grid-col-p20 {
@@ -452,8 +520,8 @@ nav li:hover {
 .grid-col-m {
     display: grid;
     justify-items: left;
-    padding: 20px;
-    margin: 2rem 10rem;
+    padding: clamp(1rem, 3vw, 20px);
+    margin: 2rem clamp(1rem, 8vw, 10rem);
 }
 
 .grid-col-m span {
@@ -496,13 +564,14 @@ nav li:hover {
     flex-direction: column;
     justify-items: center;
     text-align: center;
-    margin: 5rem 20rem 3rem;
-    padding: 0 5rem;
+    margin: clamp(3rem, 8vw, 5rem) auto 3rem;
+    padding: 0 clamp(1rem, 8vw, 5rem);
+    max-width: 1100px;
 }
 
 .blog-hero img {
     width: 100%;
-    height:500px;
+    height: clamp(320px, 50vw, 500px);
     object-fit: cover;
 }
 
@@ -510,8 +579,9 @@ nav li:hover {
     display: flex;
     flex-direction: column;
     gap: 20px;
-    margin: 0 10rem;
-    min-width: 500px;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 6vw, 3rem);
+    min-width: 0;
     max-width: 1024px;
     margin-bottom: 3rem;
 }
@@ -520,14 +590,53 @@ nav li:hover {
 
 @media (max-width: 850px) {
 
-    .hero_text {
+    .header-content {
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+        padding: 20px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        margin-left: auto;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 1rem;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links li,
+    .nav-links a {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero-text {
         text-align: center;
         justify-items: center;
     }
 
     .grid-col {
         grid-template-columns: repeat(1, 1fr);
-        align-items: center
+        align-items: center;
+        margin: 5rem 2rem;
     }
 
     .grid-start {
@@ -535,78 +644,107 @@ nav li:hover {
         justify-items: center;
     }
 
-    .main_img {
-        min-width: 400px;
-    }
-
     .flex-col-center-start  {
         align-items: center;
-        margin: 5rem;
-    }
-
-    .meet_hsync_text{
-        margin: 0 4rem;
+        margin: 5rem 2rem;
     }
 
     .grid-col-4-mt {
         grid-template-columns: repeat(2, 1fr);
+        margin: 0 2rem 5rem;
     }
 
     .grid-col-mt {
         justify-items: center;
         grid-template-columns: repeat(1, 1fr);
+        margin: 4rem 2rem;
     }
 
     .mw400 {
-        min-width: 600px;
+        width: 100%;
+        max-width: 600px;
+        min-width: 0;
+    }
+
+    .grid-center,
+    .grid-l,
+    .grid-col-m,
+    .blog-text,
+    .blog-article {
+        margin-left: 2rem;
+        margin-right: 2rem;
     }
 }
 
 @media (max-width:560px) {
 
+    p {
+        font-size: 18px;
+    }
+
+    header a {
+        font-size: 26px;
+    }
+
+    .header-content {
+        flex-direction: row;
+    }
+
+    .nav-links {
+        align-items: stretch;
+    }
+
     .hero {
         justify-items: center;
         padding: 0;
+        min-height: 500px;
     }
 
     .hero-text {
         text-align: center;
         justify-items: center;
-        max-width: 380px;
+        max-width: calc(100vw - 2rem);
         padding-left: 0 ;
+        padding-inline: 1rem;
     }
     
     .grid-col {
         grid-template-columns: repeat(1, 1fr);
-        align-items: center
+        align-items: center;
+        margin: 4rem 1rem;
+        gap: 2rem;
     }
 
     .grid-col-m {
-        margin: 0 20rem;
+        margin: 2rem 1rem;
     }
     
     .grid-col-4-mt {
         grid-template-columns: repeat(1, 1fr);
-        min-width: 450px;
-        margin: 0 22rem;
+        min-width: 0;
+        margin: 0 1rem 3rem;
     }
 
     .mw400 {
-        min-width: 400px;
-    }
-
-    .blog-article {
-        padding: 0 3rem;
+        width: 100%;
+        max-width: 400px;
+        min-width: 0;
     }
 
     .blog-article{
-        padding: 0 3rem;
-        margin: 0 10rem;
-        gap: 50px;
+        padding: 0;
+        margin: 0 1rem 3rem;
+        gap: 30px;
     }
+
+    .blog-text {
+        margin: 3rem 1rem;
+        padding: 0;
+    }
+
     .xlg {
-        font-size: 3.5rem;
-        line-height: 3.5rem;
+        font-size: clamp(2.5rem, 12vw, 3.5rem);
+        line-height: 1;
     }
 
     .flex-col {
@@ -614,11 +752,69 @@ nav li:hover {
     }
 
     .grid_text {
-        padding: 0 50px;
+        padding: 0 1rem;
     }
 
     .grid-center {
-        padding: 0 50px;
+        margin: 0 1rem;
+        padding: 0;
+    }
+
+    .grid-l {
+        margin: 2rem 1rem;
+        padding: 0;
+    }
+
+    .faq-cont {
+        padding: 1.25rem;
+    }
+
+    .faq-text {
+        gap: 1rem;
+    }
+
+    .flex-col-center-start {
+        margin: 4rem 1rem;
+        padding: 0 1rem;
+    }
+
+    .flex-cat {
+        flex-wrap: wrap;
+    }
+
+    .main-img,
+    .meet-img,
+    .prod_img {
+        width: 100%;
+        height: clamp(300px, 85vw, 420px);
+    }
+}
+
+@media (max-width: 420px) {
+
+    .header-content {
+        padding: 16px;
+    }
+
+    header a {
+        font-size: 23px;
+    }
+
+    .grid-col {
+        margin: 3rem 1rem;
+    }
+
+    .flex-row-sb {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .box {
+        padding: 20px 16px;
+    }
+
+    .blog-hero img {
+        height: 280px;
     }
 }   
 

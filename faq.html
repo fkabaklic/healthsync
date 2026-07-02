@@ -11,68 +11,72 @@
     <header>
         <div class="header-content">
             <a href="index.html" class="Logo">healthsync</a>
+            <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
             <nav>
                 <ul class="nav-links">
                     <li><a href="/plans.html">Plans</a></li>
                     <li><a href="/resources.html">Resources</a></li>
                     <li><a href="#">FAQ</a></li>
-                    <button class="outline"><a href="/maximizing-the-nutritional.html">Spotlight Article</a></button>
-                    <button class="dark"><a href="/plans.html">Start Today</a></button>
+                    <li><a class="outline" href="/maximizing-the-nutritional.html">Spotlight Article</a></li>
+                    <li><a class="dark" href="/plans.html">Start Today</a></li>
                 </ul>
             </nav>
         </div>
     </header>
     <div class="flex-col">
-    <div class="grid-l">
-        <span>FAQ</span>
-        <h1 class="lg">More Questions? We've got answers.</h1>
-        <div class="faq-cont">
-            <div id="faq-text">
-                <h3 class="sm-white">What is HealthSync</h3>
-                <button id="arrow"><i class="fa-solid fa-angle-down"></i></button>
+        <div class="grid-l">
+            <span>FAQ</span>
+            <h1 class="lg">More Questions? We've got answers.</h1>
+            <div class="faq-cont">
+                <button class="faq-text" type="button">
+                    <h3 class="sm-white">What is HealthSync</h3>
+                    <i class="fa-solid fa-angle-down faq-arrow"></i>
+                </button>
+                <div class="faq-answer">
+                    <p class="xsm">HealthSync is a biosensor and app that provides a coaching program to help optimize your eating and exercise. The biosensor decodes your glucose response, while the app translates the data into actionable insights. Designed by experts, the coaching program aids in habit formation and nutrition adjustment for desired results.</p>
+                </div>
             </div>
-            <div class="faq-answer" id="active">
-                <p class="xsm">HealthSync is a biosensor and app that provides a coaching program to help optimize your eating and exercise. The biosensor decodes your glucose response, while the app translates the data into actionable insights. Designed by experts, the coaching program aids in habit formation and nutrition adjustment for desired results.</p>
+            <div class="faq-cont">
+                <button class="faq-text" type="button">
+                    <h3 class="sm-white">Is HealthSync right for me?</h3>
+                    <i class="fa-solid fa-angle-down faq-arrow"></i>
+                </button>
+                <div class="faq-answer">
+                    <p class="xsm">If you want to understand your metabolism and transform how you feel, Healthsync is for you. It’s intended for users 18 and older, not on insulin. Results may vary, so consult your healthcare professional before changing your diet or exercise. Talk to your healthcare provider about which product suits you.</p>
+                </div>
+            </div>
+            <div class="faq-cont">
+                <button class="faq-text" type="button">
+                    <h3 class="sm-white">Does applying a biosensor hurt?</h3>
+                    <i class="fa-solid fa-angle-down faq-arrow"></i>
+                </button>
+                <div class="faq-answer">
+                    <p class="xsm">The majority of Healthsync CGM users report that applying a biosensor is painless. In a blind study, 91.6% of 119 respondents confirmed this was the case.</p>
+                </div>
+            </div>
+            <div class="faq-cont">
+                <button class="faq-text" type="button">
+                    <h3 class="sm-white">Does Healthsync integrate with apple health?</h3>
+                    <i class="fa-solid fa-angle-down faq-arrow"></i>
+                </button>
+                <div class="faq-answer">
+                    <p class="xsm">Yes, Apple Health integration is available during account creation. This enables automatic workout logging and keeps personal information updated.</p>
+                </div>
+            </div>
+            <div class="faq-cont">
+                <button class="faq-text" type="button">
+                    <h3 class="sm-white">Is the biosensor waterproof?</h3>
+                    <i class="fa-solid fa-angle-down faq-arrow"></i>
+                </button>
+                <div class="faq-answer">
+                    <p class="xsm">Absolutely! The HealthSync biosensor is completely waterproof, so you can shower, sweat, or even swim without any worries at all.</p>
+                </div>
             </div>
         </div>
-        <div class="faq-cont">
-            <div id="faq-text">
-                <h3 class="sm-white">Is HealthSync right for me?</h3>
-                <button id="arrow"><i class="fa-solid fa-angle-down"></i></button>
-            </div>
-            <div class="faq-answer" id="active">
-                <p class="xsm">If you want to understand your metabolism and transform how you feel, Healthsync is for you. It’s intended for users 18 and older, not on insulin. Results may vary, so consult your healthcare professional before changing your diet or exercise. Talk to your healthcare provider about which product suits you.</p>
-            </div>
-        </div>
-        <div class="faq-cont">
-            <div id="faq-text">
-                <h3 class="sm-white">Does applying a biosensor hurt?</h3>
-                <button id="arrow"><i class="fa-solid fa-angle-down"></i></button>
-            </div>
-            <div class="faq-answer" id="active">
-                <p class="xsm">The majority of Healthsync CGM users report that applying a biosensor is painless. In a blind study, 91.6% of 119 respondents confirmed this was the case.</p>
-            </div>
-        </div>
-        <div class="faq-cont">
-            <div id="faq-text">
-                <h3 class="sm-white">Does Healthsync integrate with apple health?</h3>
-                <button id="arrow"><i class="fa-solid fa-angle-down"></i></button>
-            </div>
-            <div class="faq-answer" id="active">
-                <p class="xsm">Yes, Apple Health integration is available during account creation. This enables automatic workout logging and keeps personal information updated.</p>
-            </div>
-        </div>
-        <div class="faq-cont">
-            <div id="faq-text">
-                <h3 class="sm-white">Is the biosensor waterproof?</h3>
-                <button id="arrow"><i class="fa-solid fa-angle-down"></i></button>
-            </div>
-            <div class="faq-answer" id="active">
-                <p class="xsm">Absolutely! The HealthSync biosensor is completely waterproof, so you can shower, sweat, or even swim without any worries at all.</p>
-            </div>
-        </div>
-    </div>
-</div>
     </div>
 <script src="js/scripts.js"></script>   
 </body>
